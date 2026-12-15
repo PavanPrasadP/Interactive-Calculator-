@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="A personal space to discover your age and calculate anything.">
+  <title>Time &amp; You — Every Second Tells Your Story</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Time and You home">TIME <span>&amp;</span> YOU</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#calculator" data-nav="calculator">Calculator</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="header-cta" type="button" data-action="get-started">Get started <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main>
+    <section class="welcome-view is-visible" id="welcome-view">
+      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Your personal space</p>
+          <h1 id="hero-title">Every second<br>tells your <em>story.</em></h1>
+          <p class="hero-description">A thoughtful little space to explore the time you’ve lived and make room for what comes next.</p>
+          <button class="button button-primary hero-button" type="button" data-action="get-started">
+            Start your journey <span aria-hidden="true">→</span>
+          </button>
+          <p class="hero-note">Discover your age. Calculate anything.</p>
+        </div>
+
+        <div class="hero-art" aria-label="Decorative illustration of a sculptural clock" role="img">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="clock-face">
+            <span class="clock-tick tick-12"></span>
+            <span class="clock-tick tick-3"></span>
+            <span class="clock-tick tick-6"></span>
+            <span class="clock-tick tick-9"></span>
+            <span class="clock-hand hand-hour"></span>
+            <span class="clock-hand hand-minute"></span>
+            <span class="clock-pin"></span>
+          </div>
+          <div class="art-caption"><span>01 — TIME, WELL SPENT</span><i></i><span>A MOMENT FOR YOU</span></div>
+          <div class="art-stem"></div>
+          <div class="art-ground"></div>
+        </div>
+      </section>
+
+      <section class="about-strip" id="about">
+        <div class="section-wrap about-inner">
+          <p class="eyebrow">A moment, made personal</p>
+          <p class="about-copy">The little things add up.<br><span>Let’s make yours count.</span></p>
+          <p class="about-description">Meet your own personal timekeeper, then stay a while and work something out. No rush, no fuss — just a fresh perspective on your time.</p>
+        </div>
+      </section>
+
+      <section class="details-section section-wrap" id="details-section" aria-labelledby="details-title" hidden>
+        <div class="details-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span>A little about you</p>
+          <h2 id="details-title">Let’s make this<br><em>personal.</em></h2>
+          <p>Just two details, then your own little corner is ready.</p>
+          <button class="text-button" type="button" data-action="back-home">← Back to the beginning</button>
+        </div>
+        <form id="welcome-form" class="details-card" novalidate>
+          <p class="card-kicker">YOUR DETAILS</p>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="How should we greet you?" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="birthdate">Date of birth</label>
+            <input id="birthdate" name="birthdate" type="date" autocomplete="bday" required>
+          </div>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary submit-button" type="submit">Continue <span aria-hidden="true">→</span></button>
+          <p class="privacy-note">Your details stay right here in your browser.</p>
+        </form>
+      </section>
+
+      <footer class="site-footer" id="contact">
+        <a class="wordmark footer-mark" href="#home">TIME <span>&amp;</span> YOU</a>
+        <p>A little more present, one second at a time.</p>
+        <span class="footer-note">Your time. Your way.</span>
+      </footer>
+    </section>
+
+    <section class="countdown-view" id="countdown-view" aria-live="polite" aria-label="Welcome countdown" hidden>
+      <div class="countdown-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span>A moment just for you</p>
+        <h2>Welcome, <em id="countdown-name">friend</em>.</h2>
+        <p class="countdown-message">Your journey starts now.</p>
+        <div class="countdown-ring"><span id="countdown-number">3</span></div>
+        <p class="countdown-caption">MAKING YOUR SPACE</p>
+      </div>
+    </section>
+
+    <section class="workspace-view" id="workspace-view" hidden>
+      <div class="workspace-heading section-wrap">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>Your personal space</p>
+          <h1>Make time for <em id="workspace-name">you.</em></h1>
+        </div>
+        <button id="change-user-button" class="text-button change-user" type="button">Change user <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="workspace-grid section-wrap">
+        <section class="age-panel" aria-labelledby="age-title">
+          <div class="panel-heading">
+            <div>
+              <p class="card-kicker">YOUR TIME, SO FAR</p>
+              <h2 id="age-title">A life in <em>moments.</em></h2>
+            </div>
+            <span class="sun-mark" aria-hidden="true">✳</span>
+          </div>
+          <div class="age-years-block">
+            <strong id="age-years">0</strong>
+            <span>years<br>and counting</span>
+          </div>
+          <p class="age-caption">Every one of them, entirely yours.</p>
+          <div class="age-divider"></div>
+          <p class="card-kicker">RIGHT DOWN TO THIS MOMENT</p>
+          <div class="age-stats">
+            <div class="age-stat"><strong id="age-days">0</strong><span>Days</span></div>
+            <div class="age-stat"><strong id="age-hours">00</strong><span>Hours</span></div>
+            <div class="age-stat"><strong id="age-minutes">00</strong><span>Minutes</span></div>
+            <div class="age-stat"><strong id="age-seconds">00</strong><span>Seconds</span></div>
+          </div>
+        </section>
+
+        <section class="calculator-panel" aria-labelledby="calculator-title">
+          <div class="panel-heading calculator-heading">
+            <div>
+              <p class="card-kicker">A CLEAR SPACE TO THINK</p>
+              <h2 id="calculator-title">Work it <em>out.</em></h2>
+            </div>
+            <span class="calculator-mark" aria-hidden="true">＋</span>
+          </div>
+          <div class="calculator-card">
+            <div id="calculator-display" class="calculator-display" aria-live="polite" aria-atomic="true">
+              <span id="display-expression">&nbsp;</span>
+              <strong id="display-value">0</strong>
+            </div>
+            <div class="calculator-grid" aria-label="Calculator keypad">
+              <button class="calc-key utility" type="button" data-action="clear" aria-label="Clear all">AC</button>
+              <button class="calc-key utility" type="button" data-action="backspace" aria-label="Delete last digit">DEL</button>
+              <button class="calc-key operator" type="button" data-value="/">÷</button>
+              <button class="calc-key operator" type="button" data-value="*">×</button>
+
+              <button class="calc-key" type="button" data-value="7">7</button>
+              <button class="calc-key" type="button" data-value="8">8</button>
+              <button class="calc-key" type="button" data-value="9">9</button>
+              <button class="calc-key operator" type="button" data-value="-">−</button>
+
+              <button class="calc-key" type="button" data-value="4">4</button>
+              <button class="calc-key" type="button" data-value="5">5</button>
+              <button class="calc-key" type="button" data-value="6">6</button>
+              <button class="calc-key operator" type="button" data-value="+">+</button>
+
+              <button class="calc-key" type="button" data-value="1">1</button>
+              <button class="calc-key" type="button" data-value="2">2</button>
+              <button class="calc-key" type="button" data-value="3">3</button>
+              <button class="calc-key equals" type="button" data-action="equals">=</button>
+
+              <button class="calc-key zero" type="button" data-value="0">0</button>
+              <button class="calc-key" type="button" data-value=".">.</button>
+            </div>
+          </div>
+          <p class="calculator-hint">A little arithmetic, whenever you need it.</p>
+        </section>
+      </div>
+      <footer class="workspace-footer"><span>TIME &amp; YOU</span><span>Make a little room for yourself.</span></footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
