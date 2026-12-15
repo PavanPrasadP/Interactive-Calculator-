@@ -1,13 +1,13 @@
-const welcomeView = document.getElementById("welcome-view");
+const homeView = document.getElementById("home-view");
+const detailsView = document.getElementById("details-view");
 const countdownView = document.getElementById("countdown-view");
-const workspaceView = document.getElementById("workspace-view");
-const detailsSection = document.getElementById("details-section");
+const calculatorView = document.getElementById("calculator-view");
 const welcomeForm = document.getElementById("welcome-form");
 const nameInput = document.getElementById("name");
 const birthdateInput = document.getElementById("birthdate");
 const formError = document.getElementById("form-error");
-const countdownNumber = document.getElementById("countdown-number");
 const countdownName = document.getElementById("countdown-name");
+const countdownNumber = document.getElementById("countdown-number");
 const workspaceName = document.getElementById("workspace-name");
 const displayExpression = document.getElementById("display-expression");
 const displayValue = document.getElementById("display-value");
@@ -20,17 +20,11 @@ let expression = "";
 let justCalculated = false;
 
 function showView(view) {
-  welcomeView.hidden = view !== "welcome" && view !== "details";
-  detailsSection.hidden = view !== "details";
+  homeView.hidden = view !== "home";
+  detailsView.hidden = view !== "details";
   countdownView.hidden = view !== "countdown";
-  workspaceView.hidden = view !== "workspace";
-  welcomeView.classList.toggle("is-details", view === "details");
-
-  if (view === "welcome" || view === "details") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } else {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  calculatorView.hidden = view !== "calculator";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function updateNavigation(activePage) {
@@ -43,56 +37,45 @@ function updateNavigation(activePage) {
   });
 }
 
+function openHome() {
+  showView("home");
+  updateNavigation("home");
+}
+
 function openDetails() {
   showView("details");
   updateNavigation("calculator");
-  window.setTimeout(() => nameInput.focus(), 250);
-}
-
-function openHome() {
-  showView("welcome");
-  updateNavigation("home");
+  window.setTimeout(() => nameInput.focus(), 200);
 }
 
 function openCalculator() {
   if (birthDate) {
-    showView("workspace");
+    showView("calculator");
     updateNavigation("calculator");
   } else {
     openDetails();
   }
 }
 
-document.querySelectorAll("[data-action='get-started']").forEach((button) => {
-  button.addEventListener("click", openDetails);
-});
-
-document.querySelector("[data-action='back-home']").addEventListener("click", openHome);
-
-document.querySelectorAll(".main-nav a").forEach((link) => {
+document.querySelectorAll("[data-nav='home']").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    const destination = link.dataset.nav;
-
-    if (destination === "home") {
-      openHome();
-    } else if (destination === "calculator") {
-      openCalculator();
-    } else if (destination === "about" || destination === "contact") {
-      openHome();
-      window.setTimeout(() => {
-        document.getElementById(destination).scrollIntoView({ behavior: "smooth" });
-        updateNavigation(destination);
-      }, 30);
-    }
+    openHome();
   });
 });
+
+document.querySelector("[data-nav='calculator']").addEventListener("click", (event) => {
+  event.preventDefault();
+  openCalculator();
+});
+
+document.querySelector("[data-action='get-started']").addEventListener("click", openDetails);
 
 welcomeForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const name = nameInput.value.trim();
-  const birthdateValue = birthdateInput.value;
+  const dateValue = birthdateInput.value;
 
   if (!name) {
     formError.textContent = "Please enter your full name.";
@@ -100,18 +83,18 @@ welcomeForm.addEventListener("submit", (event) => {
     return;
   }
 
-  if (!birthdateValue) {
+  if (!dateValue) {
     formError.textContent = "Please select your date of birth.";
     birthdateInput.focus();
     return;
   }
 
-  const selectedDate = new Date(`${birthdateValue}T00:00:00`);
+  const selectedDate = new Date(`${dateValue}T00:00:00`);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
   if (Number.isNaN(selectedDate.getTime()) || selectedDate > today) {
-    formError.textContent = "Please select a valid date that is not in the future.";
+    formError.textContent = "Please select a date that is not in the future.";
     birthdateInput.focus();
     return;
   }
@@ -150,7 +133,7 @@ function startCountdown() {
 
     window.clearInterval(countdownTimer);
     countdownTimer = null;
-    showView("workspace");
+    showView("calculator");
     updateNavigation("calculator");
     updateAge();
     ageTimer = window.setInterval(updateAge, 1000);
@@ -287,7 +270,7 @@ function evaluateExpression(source) {
 
   let position = 0;
 
-  function parsePrimary() {
+  function parseNumber() {
     const token = tokens[position];
     if (!token || !/^(?:\d+\.?\d*|\.\d+)$/.test(token)) {
       throw new Error("Expected a number");
@@ -305,10 +288,10 @@ function evaluateExpression(source) {
       position += 1;
       return -parseUnary();
     }
-    return parsePrimary();
+    return parseNumber();
   }
 
-  function parseTerm() {
+  function parseProduct() {
     let result = parseUnary();
     while (tokens[position] === "*" || tokens[position] === "/") {
       const operator = tokens[position];
@@ -320,11 +303,11 @@ function evaluateExpression(source) {
   }
 
   function parseSum() {
-    let result = parseTerm();
+    let result = parseProduct();
     while (tokens[position] === "+" || tokens[position] === "-") {
       const operator = tokens[position];
       position += 1;
-      const next = parseTerm();
+      const next = parseProduct();
       result = operator === "+" ? result + next : result - next;
     }
     return result;
@@ -374,7 +357,7 @@ calculatorGrid.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (workspaceView.hidden) return;
+  if (calculatorView.hidden) return;
 
   if (/^[0-9.]$/.test(event.key)) {
     appendValue(event.key);
@@ -383,7 +366,7 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key === "Enter" || event.key === "=") {
     event.preventDefault();
     calculate();
-  } else if (event.key === "Backspace") {
+  } else if (event.key === "Backspace" || event.key === "Delete") {
     event.preventDefault();
     backspace();
   } else if (event.key === "Escape") {
